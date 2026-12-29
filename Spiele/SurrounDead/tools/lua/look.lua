@@ -1,0 +1,2 @@
+local pc=localPC() local p=pc.Pawn local b local best=1e9 for _,a in ipairs(FindAllOf("Container_MedicalLoot_C") or {}) do if S.valid(a) and not a.bActorIsBeingDestroyed and a:GetDistanceTo(p)<best then best=a:GetDistanceTo(p) b=a end end
+local M=StaticFindObject("/Script/Engine.Default__KismetMathLibrary") local r=M:FindLookAtRotation(pc.PlayerCameraManager:GetCameraLocation(),b:K2_GetActorLocation()) pc:SetControlRotation(r) out(math.floor(best),b.Role,b:GetFName():ToString())

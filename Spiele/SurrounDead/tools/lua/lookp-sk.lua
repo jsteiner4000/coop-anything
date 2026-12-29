@@ -1,0 +1,4 @@
+local pc=localPC() local p=pc.Pawn local b local best=1e9 for _,a in ipairs(FindAllOf("BP_SkeletalMeshPickup_C") or {}) do if S.valid(a) and not S.valid(a:GetAttachParentActor()) and a:GetClass():GetFName():ToString():find(WHAT) and a:GetDistanceTo(p)<best then best=a:GetDistanceTo(p) b=a end end
+if not b then out("weg") return end
+local M=StaticFindObject("/Script/Engine.Default__KismetMathLibrary") local cm=pc.PlayerCameraManager local want=M:FindLookAtRotation(cm:GetCameraLocation(),b:K2_GetActorLocation()) local is=cm:GetCameraRotation() local c=pc:GetControlRotation()
+local function d(x) return (x+180)%360-180 end local dy,dp=d(want.Yaw-is.Yaw),d(want.Pitch-is.Pitch) pc:SetControlRotation({Pitch=c.Pitch+dp,Yaw=c.Yaw+dy,Roll=0}) out(math.floor(best),string.format("Fehler %.2f %.2f",dy,dp))

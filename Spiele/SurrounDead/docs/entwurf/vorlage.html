@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Koop-Menü für SurrounDead</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#12130f;color:#f3f1ea;font:600 16px/1.5 Montserrat,sans-serif;padding:32px 20px 60px}
+main{max-width:1600px;margin:auto;display:grid;gap:44px}
+h1{font-size:32px;line-height:1.1}h2{font-size:20px}header p,section>p{color:#b9b6aa;max-width:75ch}
+section>p{margin-bottom:12px}
+/* Jede Szene ist 1600x900 wie im Spiel und wird als Ganzes auf die Fensterbreite verkleinert */
+.fit{position:relative;overflow:hidden;aspect-ratio:16/9}
+.s{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;font-weight:700;color:#fff;
+ text-shadow:0 0 2px #000,1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,2px 2px 3px #0009}
+.bg{position:absolute;inset:0;width:1600px;height:900px}
+.blur{filter:blur(13px);transform:scale(1.04)}
+button{font:inherit;color:inherit;text-shadow:inherit;border:0;cursor:pointer;background:#0006;transition:background .12s}
+button:hover{background:#000a}button:focus-visible{outline:2px solid #fff}
+.menu{position:absolute;left:31px;top:558px;width:417px;display:grid;gap:4px}
+.menu button{height:39.3px;text-align:left;padding:0 21px;font-size:21px;background:#0005}
+.menu button:hover,.menu .on{background:#000a}
+.patch{position:absolute;left:31px;top:600px;width:417px;height:214px;background-size:1600px 900px;background-position:-31px -600px;filter:brightness(.8)}
+.left{position:absolute;left:52px;top:157px;width:417px;display:grid;gap:52px;text-align:center;font-size:15px}
+.left button{width:100%;height:48px;font-size:37px;line-height:1;background:#0005;margin-bottom:6px}
+.left .on{background:#000b}
+.panel{position:absolute;left:560px;top:157px;width:960px;height:640px;background:#120f0db8;border-radius:18px;padding:32px 36px}
+.panel h3{font-size:30px;line-height:1.1}.panel h3+p{font-size:16px;color:#dcd9cf;margin:8px 0 24px}
+.row{width:100%;display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;text-align:left;background:#0005;padding:12px 20px 12px 12px;margin-bottom:6px;min-height:88px}
+.row b{display:block;font-size:22px;line-height:1.25}.row small{font-size:15px;color:#dcd9cf}
+.row.on{background:#f3f1ea26;box-shadow:inset 0 0 0 2px #f3f1ea}
+.row.off{opacity:.55}
+.pic{width:64px;height:64px;background:#33372a center/cover;display:grid;place-items:center;font-size:26px}
+.go{height:52px;padding:0 30px;font-size:21px;background:#5f7f34}.go:hover{background:#729941}
+.foot{position:absolute;left:36px;right:36px;bottom:28px;display:flex;justify-content:space-between;align-items:center;gap:30px;font-size:16px}
+.esc{position:absolute;right:13px;bottom:11px;height:31px;padding:0 14px;font-size:18px}
+.toast{position:absolute;right:24px;top:24px;background:#120f0db8;border-radius:18px;padding:16px 28px 16px 16px;display:flex;gap:16px;align-items:center;font-size:21px;line-height:1.3}
+.toast small{display:block;font-size:15px;color:#dcd9cf}
+.tag{position:absolute;transform:translateX(-50%);text-align:center;font-size:18px;line-height:1.2}
+.bar{display:block;height:7px;background:#000a;margin-top:5px;padding:1px}.bar i{display:block;height:100%;background:#b8121f}
+.mate{position:absolute;left:8px;top:690px;width:229px;background:#0008;border-radius:8px;padding:8px 12px 11px;font-size:16px}
+</style></head><body><main>
+<header><h1>Koop-Menü für SurrounDead</h1><p>Entwurf auf echten Bildern aus deinem Spiel. Namen und Welten sind Beispiele. Die Texte sind englisch, weil das Menü des Spiels englisch ist.</p></header>
+
+<section><h2>Hauptmenü</h2><p>Eine neue Zeile „Co-op“, sonst bleibt alles, wie es ist.</p>
+<div class="fit"><div class="s"><img class="bg" src="MENU" alt=""><div class="patch" style="background-image:url(PLATE)"></div>
+<div class="menu"><button>New</button><button>Load</button><button class="on">Co-op</button><button>Modes</button><button>Settings</button><button>Quit</button></div></div></div></section>
+
+<section><h2>Selbst hosten</h2><p>Welt auswählen, starten, fertig. Freunde können jederzeit dazukommen.</p>
+<div class="fit"><div class="s"><img class="bg blur" src="MENU" alt="">
+<div class="left"><div><button class="on">Host Game</button>Open your world to your Steam friends.</div><div><button>Join Friend</button>Play in a friend's world.</div></div>
+<div class="panel"><h3>Choose a world</h3><p>Your save is backed up before you start.</p>
+<button class="row on"><span class="pic" style="background-image:url(PLATE);background-size:300px;background-position:-85px -58px"></span><span><b>Longdown Valley</b><small>Day 14, level 9</small></span><small>Today, 20:15</small></button>
+<button class="row"><span class="pic" style="background-image:url(PLATE);background-size:300px;background-position:-205px -100px"></span><span><b>Longdown Valley</b><small>Day 3, level 2</small></span><small>18 December</small></button>
+<button class="row"><span class="pic">+</span><span><b>New world</b><small>Start from day 1 together</small></span><span></span></button>
+<div class="foot"><span>Only your Steam friends can join.</span><button class="go">Start Hosting</button></div></div>
+<button class="esc">[Esc] Back</button></div></div></section>
+
+<section><h2>Freund beitreten</h2><p>Wer gerade hostet, steht oben und hat einen Knopf.</p>
+<div class="fit"><div class="s"><img class="bg blur" src="MENU" alt="">
+<div class="left"><div><button>Host Game</button>Open your world to your Steam friends.</div><div><button class="on">Join Friend</button>Play in a friend's world.</div></div>
+<div class="panel"><h3>Friends in SurrounDead</h3><p>This list updates by itself.</p>
+<div class="row"><span class="pic" style="background:#5b6b3a">M</span><span><b>Mika</b><small>Hosting a world</small></span><button class="go">Join</button></div>
+<div class="row off"><span class="pic" style="background:#7a5630">J</span><span><b>Jonas</b><small>In game, not hosting</small></span><span></span></div>
+<div class="row off"><span class="pic" style="background:#3c5f6b">L</span><span><b>Lea</b><small>In game, not hosting</small></span><span></span></div>
+<div class="foot"><span>You start with basic gear. Your own save stays untouched.</span></div></div>
+<button class="esc">[Esc] Back</button></div></div></section>
+
+<section><h2>Im Spiel</h2><p>Name über dem Mitspieler, kurze Meldung beim Beitritt und sein Leben über deiner eigenen Anzeige.</p>
+<div class="fit"><div class="s"><img class="bg" src="GAME" alt="">
+<div class="tag" style="left:606px;top:322px">Mika<span class="bar" style="width:92px"><i style="width:80%"></i></span></div>
+<div class="mate">Mika<span class="bar"><i style="width:80%"></i></span></div>
+<div class="toast"><span class="pic" style="background:#5b6b3a">M</span><span>Mika joined<small>2 players in your world</small></span></div></div></div></section>
+</main>
+<script>{
+const fit=()=>document.querySelectorAll('.fit').forEach(f=>f.firstElementChild.style.transform=`scale(${f.clientWidth/1600})`);
+addEventListener('resize',fit);fit();
+}</script></body></html>
