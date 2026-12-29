@@ -14,7 +14,14 @@ Dabei: gemeinsamer Loot, eigenes Inventar für jeden, Kampf, Autos zu zweit, Kar
 
 ![Zu zweit im Spiel](Spiele/SurrounDead/docs/bilder/zu-zweit.png)
 
-Installer bauen (Windows, in `Spiele/SurrounDead`): `powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Package`. Er liegt danach in `build`. Alle Mitspieler brauchen dieselbe Version.
+**[Installer herunterladen](https://github.com/jsteiner4000/coop-anything/raw/main/Download/SurrounDead-Koop-Installer.exe)** (Windows, Testversion 5)
+
+1. Spiel schließen, Installer starten und einrichten lassen. Er lädt dabei den Mod-Lader UE4SS von dessen offizieller Seite.
+2. SurrounDead normal über Steam starten und im Hauptmenü „Co-op“ wählen.
+
+Der Installer ist nicht signiert, Windows kann deshalb warnen. Wer ihm nicht vertraut, baut ihn selbst aus dem Quelltext. Entfernen geht über denselben Installer.
+
+Selbst bauen (Windows, in `Spiele/SurrounDead`): `powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Package`. Er liegt danach in `build`. Alle Mitspieler brauchen dieselbe Version.
 Stand und offene Punkte: [ergebnis-koop-menue.md](Spiele/SurrounDead/docs/ergebnis-koop-menue.md)
 
 Inoffizielles Fanprojekt, ohne Verbindung zu den Entwicklern. Es enthält keine Spieldateien, das Spiel muss gekauft und installiert sein.
