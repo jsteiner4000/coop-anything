@@ -5,6 +5,7 @@ local valid = session.valid
 local world = {}
 
 local CAMPS = "PrefabMaster_C"
+local MARKS = "BP_QuestMarker_C" -- zeigen auf der Karte, wohin ein Auftrag führt
 local GROUND = {"BP_StaticMeshPickup_C", "BP_SkeletalMeshPickup_C"} -- was am Boden liegt, das Spiel überträgt es nicht
 local OBJECTS = {"BP_LootContainer_C", "Container_RandomLoot_C", "Container_MilitaryLoot_C", "Container_HighTierMilitaryLoot_C", "Container_MedicalLoot_C",
     "Container_AmmoLoot_C", "Container_FuelLoot_GasPump_C", "Container_Laboratory_NormalLoot_C", "BP_MasterObject_C", "BP_TraderMaster_C",
@@ -46,14 +47,27 @@ local function weather()
     end
 end
 
+-- Sichere Zonen gelten im Spiel für alle, sobald irgendwer eine betritt oder verlässt. Es zählt nur die eigene Figur.
+local function safeZone(pawn, here)
+    local inside = false
+    each("BP_EnterSafeZone_C", here, function(zone) inside = inside or zone:IsOverlappingActor(pawn) end)
+    for _, game in ipairs(FindAllOf("SD_GameInstance_C") or {}) do
+        if valid(game) and game["InSafeZone?"] ~= inside then game["InSafeZone?"] = inside end
+    end
+end
+
 function world.tick()
     if not session.role then turn = 0 return end
     local pc = session.localController()
     if not pc or not valid(pc:GetWorld().NetDriver) or not valid(pc.Pawn) or pc.Pawn:GetClass():GetFName():ToString() ~= "BP_PlayerCharacter_C" then return end
     local here = pc:GetWorld():GetAddress()
+    safeZone(pc.Pawn, here)
     if session.role == "host" then
         for _, class in ipairs(GROUND) do each(class, here, shareItem) end
-        if turn == 0 then each(CAMPS, here, share) end
+        if turn == 0 then
+            each(CAMPS, here, share)
+            each(MARKS, here, share)
+        end
         turn = (turn + 1) % 5
         return
     end

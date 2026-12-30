@@ -61,3 +61,14 @@ Zwei Spiele auf einem PC, ohne echtes Steam. Mit Internetverzögerung (`KOOP_LAG
 - Wetter: Der Gast begann mit falschem Wetter (Schnee), jetzt mit dem des Hosts.
 - Nicht geprüft: echter Freund über Steam, drei oder mehr Leute im Auto, Hupe und Licht, Schüsse des Gasts nach der letzten Änderung an der Wandprüfung, Ablegen von Waffen, Bosse, Türen.
 - Bekannt: Rauch und Feuer eines beschädigten Autos fehlen beim Gast. Entdeckte Orte können auf den Karten abweichen.
+
+## Nachtrag: Testversion 6 (30.12.2026)
+Zwei unsichtbare Spiele auf einem PC, ohne echtes Steam und ohne Internetverzögerung.
+- Fortschritt des Gasts (Inventar, Körperwerte, Level, Fähigkeiten, Aufwachort) liegt in der Welt des Hosts. Geprüft: Wiedereinstieg, Neustart der Welt, Laden eines Spielstands mitten im Spiel, Tod.
+- Händler und Auftraggeber sprechen mit dem, der sie anspricht. Kaufen, verkaufen, Maus im Laden geprüft. Der Gast bekommt Hinweise zu neuen Aufträgen; die Aufträge selbst gehören der Welt.
+- Bauen, Weiterbauen aus dem Stapel, Abbauen: Verbrauch und Rückgabe beim Gast. Umbenennen kann nur der Host, volle Kisten muss der Gast vorher leeren.
+- Schlafen: einer genügt, die Nacht ist für beide vorbei. Aufwachort je Spieler.
+- Tod des Hosts: Sein „Respawn“ entfernte alle Figuren, der Gast verlor sein Inventar. Jetzt betrifft er nur den Host. Auch beide zugleich tot geprüft.
+- F9: Loot auf der Karte (rot Waffen und Militär, grün Medizin, gelb übrige Behälter, weiß am Boden), die 300 nächsten, durchsuchte fehlen. Probe: `tools/lua/loot.lua`.
+- Nicht geprüft: Sperre der Schnellspeichertaste F5 beim Gast mit echtem Tastendruck (Speichern beim Gast stürzt ab), F9 als echter Tastendruck, Rückfrage bei wirklich gefüllter Kiste, Umsetzen gebauter Dinge und Schlafsäcke der Welt beim Gast, Kennung über echtes Steam, Marken der Aufträge auf der Karte, Internetverzögerung.
+- Bekannt: Schnellleiste des Gasts wird nicht wiederhergestellt. Entdeckte Orte des Gasts werden nicht gespeichert und geben nach jedem Beitritt erneut Punkte.

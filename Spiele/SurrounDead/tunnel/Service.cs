@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 
 struct Friend { public ulong Id; public bool Hosting; public string Name; }
-interface ILobby { string Me { get; } bool IsFriend(ulong id); void Announce(bool hosting); IEnumerable<Friend> Friends(); }
+interface ILobby { string Me { get; } ulong Id { get; } bool IsFriend(ulong id); void Announce(bool hosting); IEnumerable<Friend> Friends(); }
 
 // Führt die Befehle des Koop-Menüs aus und beschreibt den Zustand für das Menü.
 class Service : IDisposable
@@ -53,7 +53,7 @@ class Service : IDisposable
     static string Line(string s) { return new string(s.Select(c => char.IsControl(c) ? ' ' : c).ToArray()); }
     public string Report()
     {
-        var b = new StringBuilder(Line(Status) + "\n" + Line(lobby.Me) + "\n");
+        var b = new StringBuilder(Line(Status) + "\n" + Line(lobby.Me) + "\t" + lobby.Id + "\n");
         foreach (var f in lobby.Friends().OrderByDescending(f => f.Hosting).ThenBy(f => f.Name)) b.Append(f.Id + "\t" + (f.Hosting ? 1 : 0) + "\t" + Line(f.Name) + "\n");
         return b.ToString();
     }

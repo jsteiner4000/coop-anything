@@ -38,3 +38,12 @@ Ein Einzelspieler-Spiel kennt nur „den Spieler“, und das ist immer der Host.
 
 ## Menü im Spielstil
 `ui.lua` baut Knöpfe und Texte aus den Bausteinen des Spielmenüs, `menu.lua` fügt „Co-op“ ins Hauptmenü ein. Bei einem neuen Spiel ändern sich vor allem die Namen der Menü-Bausteine.
+
+## Aus SurrounDead: „der Spieler“ ist immer Spieler 0
+- Bauen, Betten, Aufträge, Erfahrung und Speichern meinen in Einzelspieler-Spielen `GetPlayerCharacter(0)`. Beim Host nach dem Aufruf erkennen, wer es war, zurücknehmen und dem Gast als Nachricht schicken.
+- Knöpfe wie „Respawn“ und „Laden“ entfernen oft alle Figuren der Klasse, also auch die der Gäste. Tod des Hosts mit lebendem Gast immer testen.
+- Hat der Host kurz keine Figur, liefert `GetDistanceTo` 0: Orte gelten als entdeckt und geben Punkte.
+- Narrative-Gespräche beginnt nur der Host (`BeginDialogue` auf der Komponente des Gasts), das Fenster muss der Gast selbst anlegen.
+- EasyMultiSave stürzt beim Speichern auf dem Gast ab. Speichern dort überall sperren.
+- Ein entferntes Objekt ist in Lua noch „gültig“ und meldet Ort 0/0: `bActorIsBeingDestroyed` prüfen.
+- Kartenanzeigen nie nach Augenmaß prüfen: Achsen können vertauscht sein, mit der Rechenfunktion des Spiels vergleichen.

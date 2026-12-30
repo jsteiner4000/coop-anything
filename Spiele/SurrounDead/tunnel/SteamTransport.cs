@@ -20,6 +20,8 @@ class SteamTransport : ITransport, ILobby, IDisposable
     [DllImport(Dll, CallingConvention = C)] static extern void SteamAPI_ManualDispatch_RunFrame(int pipe);
     [DllImport(Dll, CallingConvention = C)] [return: MarshalAs(UnmanagedType.I1)] static extern bool SteamAPI_ManualDispatch_GetNextCallback(int pipe, out Callback msg);
     [DllImport(Dll, CallingConvention = C)] static extern void SteamAPI_ManualDispatch_FreeLastCallback(int pipe);
+    [DllImport(Dll, CallingConvention = C)] static extern IntPtr SteamAPI_SteamUser_v021();
+    [DllImport(Dll, CallingConvention = C)] static extern ulong SteamAPI_ISteamUser_GetSteamID(IntPtr self);
     [DllImport(Dll, CallingConvention = C)] static extern IntPtr SteamAPI_SteamFriends_v017();
     [DllImport(Dll, CallingConvention = C)] static extern IntPtr SteamAPI_SteamNetworkingMessages_SteamAPI_v002();
     [DllImport(Dll, CallingConvention = C)] [return: MarshalAs(UnmanagedType.I1)] static extern bool SteamAPI_ISteamFriends_HasFriend(IntPtr self, ulong id, int flags);
@@ -67,6 +69,7 @@ class SteamTransport : ITransport, ILobby, IDisposable
     public bool IsFriend(ulong id) { return SteamAPI_ISteamFriends_HasFriend(friends, id, Immediate); }
     public bool IsAllowed(ulong peer) { return allowed(peer); }
 
+    public ulong Id { get { return SteamAPI_ISteamUser_GetSteamID(SteamAPI_SteamUser_v021()); } }
     public string Me { get { return Utf8(SteamAPI_ISteamFriends_GetPersonaName(friends)); } }
     public void Announce(bool hosting) { SteamAPI_ISteamFriends_SetRichPresence(friends, "koop", hosting ? "host" : ""); }
 

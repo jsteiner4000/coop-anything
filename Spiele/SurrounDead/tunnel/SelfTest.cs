@@ -98,6 +98,7 @@ static class SelfTest
     {
         public bool Hosting;
         public string Me { get { return "Ich"; } }
+        public ulong Id { get { return 99; } }
         public bool IsFriend(ulong id) { return id == 1; }
         public void Announce(bool hosting) { Hosting = hosting; }
         public IEnumerable<Friend> Friends() { yield return new Friend { Id = 1, Hosting = true, Name = "Mi\tka\n" }; }
@@ -115,7 +116,7 @@ static class SelfTest
             s.Command("join quatsch"); if (!s.Status.StartsWith("error")) return false;
             s.Command("join 1"); if (s.Status != "waiting" || !s.Allows(1) || s.Allows(2)) return false;
             s.Command("host"); s.Command("host"); s.Command("stop"); if (s.Status != "idle" || lobby.Hosting) return false;
-            return s.Report() == "idle\nIch\n1\t1\tMi ka \n";
+            return s.Report() == "idle\nIch\t99\n1\t1\tMi ka \n";
         }
     }
 

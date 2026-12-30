@@ -1,6 +1,6 @@
 -- Hosten, Beitreten, Figuren der Gäste. session.role ist nil, solange normal allein gespielt wird.
 local link = require("link")
-local session = {role = nil, message = nil}
+local session = {role = nil, message = nil, ids = {}} -- ids: Steuerung eines Gasts -> seine Steam-Nummer, nur beim Host
 
 local WORLD = "/Game/Levels/PersistentLevel"
 local MAP = "LongdownValley"
@@ -12,6 +12,7 @@ local engine
 local world -- Zustand der laufenden Sitzung
 local stopIn -- Ticks, bis der Tunnel schließt
 local guests = {} -- Figuren, die der Host für Gäste erzeugt hat
+local beds = {} -- Steuerung eines Gasts -> Aufwachort für die nächste Figur
 
 local function valid(o) return o ~= nil and o:IsValid() end
 local function statics() return StaticFindObject("/Script/Engine.Default__GameplayStatics") end
@@ -38,6 +39,20 @@ function session.shown(class)
     for _, w in ipairs(FindAllOf(class) or {}) do
         if valid(w) and w:IsInViewport() then return w end
     end
+end
+
+-- Schließt das Spiel ein Fenster, nimmt es die Maus weg, auch wenn noch das Inventar offen ist.
+function session.mouse()
+    local pc, inventory = session.localController(), session.shown("BP_Inventory_C")
+    if not pc or not inventory then return end
+    StaticFindObject("/Script/UMG.Default__WidgetBlueprintLibrary"):SetInputMode_GameAndUIEx(pc, inventory, 2, false, false)
+    pc.bShowMouseCursor = true
+end
+
+-- Kurzer Hinweis im Stil des Spiels.
+function session.notify(text)
+    StaticFindObject("/Game/Blueprints/GameFunctionLibrary.Default__GameFunctionLibrary_C"):CreateNotificationUI(
+        FText(text), nil, {R = 1, G = 1, B = 1, A = 1}, 4, false, session.localController())
 end
 
 -- Steams Netzwerktreiber startet hier nicht, siehe docs/ergebnis-weg-a.md
@@ -84,7 +99,7 @@ local function finish(message)
         if old then old:RemoveFromParent() freshMenu(pc) end
     end
     session.page = session.role == "host" and "host" or "join"
-    session.role, session.message, world, guests = nil, message, nil, {}
+    session.role, session.message, world, guests, beds, session.ids = nil, message, nil, {}, {}, {}
 end
 
 function session.leave(message)
@@ -93,13 +108,16 @@ function session.leave(message)
     if online then open(WORLD, "") end
 end
 
-local function spawnFor(controller, host)
+local function spawnFor(controller, host, name)
+    local key = controller:GetFullName()
+    session.ids[key] = session.ids[key] or name:match(";Id=(%d+)$")
     local at, side = host:K2_GetActorLocation(), host:GetActorRightVector()
+    if beds[key] then at, side, beds[key] = beds[key], {X = 0, Y = 0}, nil end
     local where = StaticFindObject("/Script/Engine.Default__KismetMathLibrary"):MakeTransform(
         {X = at.X + side.X * 150, Y = at.Y + side.Y * 150, Z = at.Z + 60}, {Pitch = 0, Yaw = host:K2_GetActorRotation().Yaw, Roll = 0}, {X = 1, Y = 1, Z = 1})
     local pawn = statics():BeginDeferredActorSpawnFromClass(host:GetWorld(), host:GetClass(), where, 1, nil, 1)
     if not valid(pawn) then return end
-    pawn["SpawnStartingItems?"] = true -- wirkt nur vor FinishSpawningActor
+    pawn["SpawnStartingItems?"] = not (session.ids[key] and session.known(session.ids[key])) -- wirkt nur vor FinishSpawningActor
     statics():FinishSpawningActor(pawn, where, 1)
     controller:Possess(pawn)
     guests[#guests + 1] = pawn
@@ -123,9 +141,13 @@ local function freeSlot(pc)
 end
 
 -- Der Gast ist tot und will weiterspielen: hostTick erzeugt ihm danach eine neue Figur.
-function session.respawn(controller)
+function session.respawn(controller, bed)
     local pawn = controller.Pawn
-    if valid(pawn) and pawn["PlayerDead?"] then pawn:K2_DestroyActor() end
+    if valid(pawn) and pawn["PlayerDead?"] then
+        beds[controller:GetFullName()] = bed
+        session.remember(controller)
+        pawn:K2_DestroyActor()
+    end
 end
 
 local function selectSlot(list, name)
@@ -157,6 +179,12 @@ local function loadChosen(pc)
     end
 end
 
+-- Die Figur des Hosts, auch wenn sie tot ist: Das Spiel trennt sie dann von ihm.
+function session.body()
+    local own = world and world.own
+    if valid(own) and not own.bActorIsBeingDestroyed then return own end
+end
+
 local function hostTick(pc, w)
     if world.load then loadChosen(pc) elseif quitToMenu() then return end
     if not world then return end -- die gewählte Welt ließ sich nicht laden
@@ -181,8 +209,9 @@ local function hostTick(pc, w)
     elseif valid(world.own) and not world.own.bActorIsBeingDestroyed and world.own["PlayerDead?"] == false then
         pc:Possess(world.own)
     end
-    if not valid(pc.Pawn) then return end
-    if world.newSlot and pc.Pawn:GetClass():GetFName():ToString() == "BP_PlayerCharacter_C" then
+    local body = valid(pc.Pawn) and pc.Pawn or session.body() -- auch neben einem toten Host geht es für den Gast weiter
+    if not body then return end
+    if world.newSlot and valid(pc.Pawn) and pc.Pawn:GetClass():GetFName():ToString() == "BP_PlayerCharacter_C" then
         session.saves():SetCurrentSaveGameName(pc, world.newSlot) -- erst jetzt, der Weltstart setzt den Namen zurück
         world.newSlot = nil
     end
@@ -191,7 +220,7 @@ local function hostTick(pc, w)
         local controller = state.Owner
         if valid(controller) and controller:GetAddress() ~= pc:GetAddress() and not valid(controller.Pawn)
             and state:GetPlayerName():ToString():sub(1, 4) == "koop" then
-            spawnFor(controller, pc.Pawn)
+            spawnFor(controller, body, state:GetPlayerName():ToString())
         end
     end)
 end
@@ -234,7 +263,8 @@ local function guestTick(pc, w)
             local level = e:get().LoadedLevel
             if valid(level) and level:GetFullName():find(MAP, 1, true) then
                 world.ready = true
-                pc:ServerChangeName(READY .. ";Name=" .. session.clean(link.read().me))
+                local own = link.read()
+                pc:ServerChangeName(READY .. ";Name=" .. session.clean(own.me) .. ";Id=" .. own.id)
             end
         end)
     end

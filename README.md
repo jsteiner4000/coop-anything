@@ -10,7 +10,7 @@ Hier entstehen Koop-Mods für Einzelspieler-Spiele.
 
 ## SurrounDead
 Eine gemeinsame Welt über Steam, ohne Portfreigabe. Im Hauptmenü kommt der Knopf „Co-op“ dazu, beitreten können nur Steam-Freunde.
-Dabei: gemeinsamer Loot, eigenes Inventar für jeden, Kampf, Autos zu zweit, Karte mit Mitspielern.
+Dabei: gemeinsamer Loot, eigenes Inventar für jeden, Kampf, Autos zu zweit, Karte mit Mitspielern und Loot (F9), Händler, Bauen, Schlafen und gespeicherter Fortschritt für jeden.
 
 ![Zu zweit im Spiel](Spiele/SurrounDead/docs/bilder/zu-zweit.png)
 

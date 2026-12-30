@@ -12,7 +12,10 @@ end
 net.on("EquipFirearm", function(controller, slot)
     if valid(controller.Pawn) and slot:match("^Jig%.PlayerSlot%.%a+$") then controller.Pawn:EquipFirearm({TagName = FName(slot)}) end
 end)
-net.on("Respawn", function(controller) session.respawn(controller) end)
+net.on("Respawn", function(controller, bed)
+    local x, y, z = bed:match("^(%-?[%d.]+);(%-?[%d.]+);(%-?[%d.]+)$")
+    session.respawn(controller, x and {X = tonumber(x), Y = tonumber(y), Z = tonumber(z)} or nil)
+end)
 
 function actions.tick()
     if hooked or session.role ~= "guest" then return end

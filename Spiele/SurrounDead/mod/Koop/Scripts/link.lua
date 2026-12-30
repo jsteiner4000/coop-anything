@@ -12,13 +12,13 @@ function link.send(text)
     return true
 end
 
--- { status = "idle|waiting|connected n|error Text", me = Name, friends = { {id, hosting, name} } }
+-- { status = "idle|waiting|connected n|error Text", me = Name, id = eigene Steam-Nummer, friends = { {id, hosting, name} } }
 function link.read()
-    local state = {status = "", me = "", friends = {}}
+    local state = {status = "", me = "", id = "", friends = {}}
     local f = io.open(dir .. "/tunnel.txt", "r")
     if not f then return state end
     state.status = f:read("l") or ""
-    state.me = f:read("l") or ""
+    state.me, state.id = (f:read("l") or ""):match("^([^\t]*)\t?(%d*)")
     for line in f:lines() do
         local id, hosting, name = line:match("^(%d+)\t(%d)\t(.*)$")
         if id then state.friends[#state.friends + 1] = {id = id, hosting = hosting == "1", name = name} end

@@ -35,6 +35,7 @@ class UdpTransport : ITransport, ILobby
     }
     public bool IsAllowed(ulong peer) { return true; }
     public void Close(ulong peer) { }
+    public ulong Id { get { return (ulong)((IPEndPoint)socket.LocalEndPoint).Port; } }
     public string Me { get { return "Spieler " + ((IPEndPoint)socket.LocalEndPoint).Port; } }
     public bool IsFriend(ulong id) { return true; }
     public void Announce(bool hosting) { }
