@@ -59,7 +59,8 @@ end
 
 -- Host ------------------------------------------------------------------------------------------------------------------
 
-local function current(id) return "KoopGast/" .. id end -- Stand dieser Sitzung, noch nicht mit der Welt gespeichert
+-- Stand dieser Sitzung, noch nicht mit der Welt gespeichert. Kein Unterordner: Den hält das Spiel für eine Welt, wer sie lädt, fällt unter die Karte.
+local function current(id) return "KoopGast_" .. id end
 local function inWorld(pc, id)
     local found = {}
     session.saves():GetSlotInfoSaveGame(pc, found)

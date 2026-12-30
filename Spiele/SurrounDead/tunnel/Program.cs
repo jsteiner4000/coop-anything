@@ -66,7 +66,9 @@ static class Program
             if (i == 240) throw new TimeoutException("SurrounDead läuft noch. Bitte schließen und noch einmal versuchen.");
             Thread.Sleep(250);
         }
-        Backup.Run(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"SurrounDead\Saved"), Path.Combine(dir, "Sicherungen"));
+        string saved = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"SurrounDead\Saved");
+        Backup.Run(saved, Path.Combine(dir, "Sicherungen"));
+        Backup.RemoveFakeWorld(saved);
         var start = new ProcessStartInfo(exe, arguments + " -nosteam -MULTIHOME=127.0.0.1") { WorkingDirectory = win64, UseShellExecute = false };
         start.EnvironmentVariables["KOOP_DIR"] = dir;
         using (var p = Process.Start(start))

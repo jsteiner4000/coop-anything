@@ -78,3 +78,9 @@ Zwei unsichtbare Spiele auf einem PC, ohne echtes Steam und ohne Internetverzög
 - Zerreißen, Leergut, Flaschen füllen, Beutekisten und Reparieren wirkten beim Gast nur auf seinem Rechner. Jetzt macht es der Host (`craft.lua`). Geprüft: Zerreißen (einzeln und auf Stapel) und Haltbarkeit eines Messers.
 - Gegenstände, die der Host nicht kennt, verschwinden beim Gast nach wenigen Sekunden bei offenem Inventar. Geprüft.
 - Nicht geprüft: Beutekisten, Flaschen, Werkbänke (Rezepte setzt jetzt auch der Host), volles Inventar, echtes Steam.
+
+## Nachtrag: Testversion 8 (30.12.2026)
+- Unter der Karte gelandet: Der laufende Stand der Gäste lag im Ordner `SaveGames/KoopGast`. Das Spiel hielt ihn für eine Welt und bot ihn an; wer ihn lud, fiel bei 0/0 durch die Karte und der Gast hatte nichts. Nachgestellt. Jetzt einzelne Dateien `KoopGast_<Kennung>.sav`, KoopTunnel entfernt den alten Ordner beim Start nach der Sicherung.
+- Koop-Menü: „Delete“ an der gewählten Welt mit Rückfrage. Löscht auch Fähigkeiten, Aufgaben und den Stand der Gäste. Sicherung ist nur die vom letzten Koop-Start.
+- Der Stand der Gäste kommt nur beim Speichern des Hosts in die Welt. Das automatische Speichern des Spiels ist ab Werk aus.
+- Geprüft: Löschen und Abbrechen, Speichern und Neuladen mit gleichem Inventar des Gasts (63 Einträge).

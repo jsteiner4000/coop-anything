@@ -13,6 +13,13 @@ static class Backup
         foreach (var old in Directory.GetDirectories(target, "????-??-??_??-??-??").OrderByDescending(d => d, StringComparer.Ordinal).Skip(Keep)) Directory.Delete(old, true);
     }
 
+    // Bis Testversion 7 lag hier der Stand der Gäste. Das Spiel zeigt den Ordner als Welt an. Erst nach Run aufrufen, dann ist er gesichert.
+    public static void RemoveFakeWorld(string saved)
+    {
+        string fake = Path.Combine(saved, "SaveGames", "KoopGast");
+        if (Directory.Exists(fake) && !File.Exists(Path.Combine(fake, "Slot.sav"))) Directory.Delete(fake, true);
+    }
+
     static void Copy(string from, string to)
     {
         Directory.CreateDirectory(to);

@@ -9,8 +9,10 @@ local menu = {}
 local known      -- Hauptmenü, das unsere Zeile schon hat
 local root       -- offene Koop-Seite
 local page, chosen, slots, drawn
+local doomed     -- die gewählte Welt soll gelöscht werden, die Rückfrage steht in ihrer Zeile
 local opened     -- nach dem Neustart über "Co-op" geht die Seite einmal von allein auf
 local DARK = {R = 0, G = 0, B = 0}
+local RED = {R = 0.35, G = 0.03, B = 0.02}
 local THUMB = 64
 
 local render
@@ -22,13 +24,14 @@ local function close()
 end
 
 local function show(name)
-    page, drawn = name, nil
+    page, drawn, doomed = name, nil, nil
     if name == "host" and not slots then
         slots = {}
         local pc, list = session.localController(), known.SaveMenu
         local found = session.saves():GetSortedSaveSlots(pc)
         local function add(v)
             local slot = (v.get and v:get() or v):ToString()
+            if slot == "KoopGast" then return end -- Rest von Testversion 7, keine Welt
             -- Das Spielmenü schreibt Tag, Datum und Figur selbst in seine Felder.
             list:SetCurrentSaveSlotByName(slot)
             slots[#slots + 1] = {
@@ -69,8 +72,9 @@ local function row(list, tree, data)
     end
     ui.at(canvas, ui.text(tree, data.title, 22), 96, 16, 560, 32)
     ui.at(canvas, ui.text(tree, data.info, 15, ui.SOFT), 96, 48, 560, 26)
-    if data.right then ui.at(canvas, ui.text(tree, data.right, 15, ui.SOFT, 2), 640, 33, 228, 26) end
-    if data.button then ui.at(canvas, ui.button(data.button, 21, data.press, ui.GREEN, {1, 1, 1}), 752, 18, 116, 52) end
+    if data.right then ui.at(canvas, ui.text(tree, data.right, 15, ui.SOFT, 2), data.button and 496 or 640, 33, 228, 26) end
+    if data.button then ui.at(canvas, ui.button(data.button, 21, data.press, data.tone or ui.GREEN, {1, 1, 1}), data.cancel and 624 or 752, 18, 116, 52) end
+    if data.cancel then ui.at(canvas, ui.button("Keep", 21, data.cancel), 752, 18, 116, 52) end
     if data.dim then canvas:SetRenderOpacity(0.55) end
     list:AddChild(box)
 end
@@ -81,7 +85,7 @@ function menu.initial(name) return #name > 0 and utf8.char(utf8.codepoint(name, 
 
 -- Alles, was die Seite zeigt. Ändert sich der Text nicht, wird nicht neu gezeichnet.
 local function signature(state)
-    local s = {page, tostring(chosen), state.status:match("^error.*") or "", session.role or "", session.message or ""}
+    local s = {page, tostring(chosen), tostring(doomed), state.status:match("^error.*") or "", session.role or "", session.message or ""}
     for _, f in ipairs(state.friends) do s[#s + 1] = f.id .. tostring(f.hosting) .. f.name end
     return table.concat(s, "|")
 end
@@ -120,9 +124,20 @@ function render()
     local foot
     if host then
         for i, s in ipairs(slots) do
-            row(list, tree, {image = s.image, sign = "?", title = s.name:match("%S") and s.name or s.slot, info = s.day, right = s.date, on = chosen == i, click = function() chosen = i render() end})
+            local on = chosen == i
+            local ask = on and doomed
+            row(list, tree, {image = s.image, sign = "?", title = s.name:match("%S") and s.name or s.slot, info = ask and "Delete this world for good?" or s.day, right = not ask and s.date or nil, on = on,
+                click = function() chosen, doomed = i, nil render() end,
+                button = on and "Delete" or nil, tone = ask and RED or DARK, cancel = ask and function() doomed = nil render() end or nil,
+                press = function()
+                    if session.role then return end
+                    if not doomed then doomed = true return render() end
+                    session.delete(known.SaveMenu, s.slot)
+                    slots = nil
+                    show("host")
+                end})
         end
-        row(list, tree, {sign = "+", title = "New world", info = "Start from day 1 together", on = chosen == 0, click = function() chosen = 0 render() end})
+        row(list, tree, {sign = "+", title = "New world", info = "Start from day 1 together", on = chosen == 0, click = function() chosen, doomed = 0, nil render() end})
         foot = "Only your Steam friends can join."
         ui.at(root, ui.button("Start Hosting", 21, function()
             if session.role then return end

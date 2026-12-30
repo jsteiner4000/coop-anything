@@ -150,15 +150,29 @@ function session.respawn(controller, bed)
     end
 end
 
-local function selectSlot(list, name)
+local function slotWidget(list, name)
     local path = list:GetFullName():match(" (.*)$")
     for _, w in ipairs(FindAllOf("SaveGameSlot_C") or {}) do
         if valid(w) and w:GetFullName():find(path, 1, true) and w.SaveName:ToString() == name then
-            list:SelectSaveSlot(w)
-            return valid(list.CurrentSelectedSlot) and list.CurrentSelectedSlot.SaveName:ToString() == name
+            return w
         end
     end
-    return false
+end
+
+local function selectSlot(list, name)
+    local w = slotWidget(list, name)
+    if not w then return false end
+    list:SelectSaveSlot(w)
+    return valid(list.CurrentSelectedSlot) and list.CurrentSelectedSlot.SaveName:ToString() == name
+end
+
+-- Löscht über das Spielmenü. Die Aufgaben vergisst es dabei: Es sucht sie unter einem falschen Namen.
+function session.delete(list, name)
+    local w = slotWidget(list, name)
+    if not w then return end
+    list.SlotToDelete = w
+    list:DeleteSlot()
+    statics():DeleteGameInSlot(name .. "_SDQuests", 0)
 end
 
 -- Nach dem Neuladen als Host: Startbildschirm überspringen, dann die gewählte Welt über das Spielmenü laden.

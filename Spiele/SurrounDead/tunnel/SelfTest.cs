@@ -136,6 +136,12 @@ static class SelfTest
             Directory.CreateDirectory(Path.Combine(target, "von mir"));
             Backup.Run(saved, target);
             var left = Directory.GetDirectories(target).Select(Path.GetFileName).OrderBy(n => n, StringComparer.Ordinal).ToArray();
+            string games = Path.Combine(saved, "SaveGames"), fake = Path.Combine(games, "KoopGast");
+            Backup.RemoveFakeWorld(saved);
+            Directory.CreateDirectory(fake); File.WriteAllText(Path.Combine(fake, "1.sav"), "x");
+            Backup.RemoveFakeWorld(saved); if (Directory.Exists(fake) || !File.Exists(Path.Combine(games, "welt.sav"))) return false;
+            Directory.CreateDirectory(fake); File.WriteAllText(Path.Combine(fake, "Slot.sav"), "x");
+            Backup.RemoveFakeWorld(saved); if (!Directory.Exists(fake)) return false;
             return left.Length == 11 && left[0] == "2020-01-12_00-00-00" && left[10] == "von mir" && File.ReadAllText(Path.Combine(target, left[9], "SaveGames", "welt.sav")) == "x";
         }
         finally { Directory.Delete(root, true); }
