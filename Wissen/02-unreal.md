@@ -50,3 +50,4 @@ Ein Einzelspieler-Spiel kennt nur „den Spieler“, und das ist immer der Host.
 - Rechtsklick-Aktionen im Inventar (zerreißen, reparieren) ändern oft nur die eigene Kopie. Beim Gast bleiben dann Platzhalter liegen, die sich nicht bewegen lassen: beim Host nachholen und unbekannte Kennungen beim Gast entfernen.
 - Reihenfolge der Angaben einer Spielfunktion nie raten: mit `ForEachProperty` auf der Funktion auslesen.
 - EasyMultiSave hält jeden Unterordner von `SaveGames` für einen Spielstand. Eigene Daten als einzelne Datei ablegen, nie als Ordner.
+- Eigene Knöpfe in einem Spielknopf: den alten mit `OnClicked:Clear()` stumm schalten, sonst löst ein Klick daneben noch die alte Funktion aus.

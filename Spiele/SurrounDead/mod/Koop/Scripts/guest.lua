@@ -21,8 +21,9 @@ local function respawn(screen, where)
     if valid(screen) then screen:RemoveFromParent() end
 end
 
--- Unser Knopf sitzt im alten und fängt den Klick ab.
+-- Unser Knopf sitzt im alten. Der alte muss stumm sein: Ein Klick daneben ließe sonst immer den Host neu aufwachen.
 local function replace(old, label, fn)
+    old.OnClicked:Clear()
     old:SetBackgroundColor({R = 0, G = 0, B = 0, A = 0})
     old:SetContent(ui.button(label, 32, fn)):SetPadding({Left = 0, Top = 0, Right = 0, Bottom = 0})
 end

@@ -84,3 +84,7 @@ Zwei unsichtbare Spiele auf einem PC, ohne echtes Steam und ohne Internetverzög
 - Koop-Menü: „Delete“ an der gewählten Welt mit Rückfrage. Löscht auch Fähigkeiten, Aufgaben und den Stand der Gäste. Sicherung ist nur die vom letzten Koop-Start.
 - Der Stand der Gäste kommt nur beim Speichern des Hosts in die Welt. Das automatische Speichern des Spiels ist ab Werk aus.
 - Geprüft: Löschen und Abbrechen, Speichern und Neuladen mit gleichem Inventar des Gasts (63 Einträge).
+
+## Nachtrag: Testversion 9 (30.12.2026)
+- Gast tot, Host wacht neu auf: Seit Version 7 liegen zwei Knöpfe im alten Spielknopf. Ein Klick in die Lücke oder daneben traf den alten, der entfernt alle Figuren und erzeugt immer die des Hosts neu. Nachgestellt. Der alte Knopf ist jetzt stumm. Beim Host derselbe Fehler, ebenfalls behoben.
+- Geprüft mit Klick daneben: Gast tot, Host tot, beide tot. Der Fehler sitzt beim Toten, beide brauchen die neue Version.
