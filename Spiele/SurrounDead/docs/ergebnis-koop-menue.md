@@ -72,3 +72,9 @@ Zwei unsichtbare Spiele auf einem PC, ohne echtes Steam und ohne Internetverzög
 - F9: Loot auf der Karte (rot Waffen und Militär, grün Medizin, gelb übrige Behälter, weiß am Boden), die 300 nächsten, durchsuchte fehlen. Probe: `tools/lua/loot.lua`.
 - Nicht geprüft: Sperre der Schnellspeichertaste F5 beim Gast mit echtem Tastendruck (Speichern beim Gast stürzt ab), F9 als echter Tastendruck, Rückfrage bei wirklich gefüllter Kiste, Umsetzen gebauter Dinge und Schlafsäcke der Welt beim Gast, Kennung über echtes Steam, Marken der Aufträge auf der Karte, Internetverzögerung.
 - Bekannt: Schnellleiste des Gasts wird nicht wiederhergestellt. Entdeckte Orte des Gasts werden nicht gespeichert und geben nach jedem Beitritt erneut Punkte.
+
+## Nachtrag: Testversion 7 (30.12.2026)
+- Todesbildschirm: „Respawn where you died“ für Host und Gast, dort liegt die Beute. Beide geprüft, der Aufwachort am Bett bleibt.
+- Zerreißen, Leergut, Flaschen füllen, Beutekisten und Reparieren wirkten beim Gast nur auf seinem Rechner. Jetzt macht es der Host (`craft.lua`). Geprüft: Zerreißen (einzeln und auf Stapel) und Haltbarkeit eines Messers.
+- Gegenstände, die der Host nicht kennt, verschwinden beim Gast nach wenigen Sekunden bei offenem Inventar. Geprüft.
+- Nicht geprüft: Beutekisten, Flaschen, Werkbänke (Rezepte setzt jetzt auch der Host), volles Inventar, echtes Steam.

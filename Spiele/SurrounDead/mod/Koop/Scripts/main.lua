@@ -1,6 +1,6 @@
 -- Koop: gemeinsame Welt über Unreals eigenen Listen-Server. Ohne KOOP_DIR (normaler Start über Steam) gibt es nur den Knopf "Co-op".
 local modules = not os.getenv("KOOP_DIR") and {require("menu")} or {require("session"), require("menu"), require("outfit"), require("actions"), require("players"), require("guest"),
-    require("items"), require("world"), require("corpses"), require("beings"), require("vehicle"), require("water"), require("map"), require("progress"), require("talk"), require("build"), require("loot")}
+    require("items"), require("world"), require("corpses"), require("beings"), require("vehicle"), require("water"), require("map"), require("progress"), require("talk"), require("build"), require("loot"), require("craft")}
 pcall(require, "dev") -- nur in Testinstallationen vorhanden
 
 local function every(ms, name)

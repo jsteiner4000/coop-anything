@@ -14,9 +14,10 @@ local bedHooked = false
 
 local quiet, sleepSaves -- Schnellspeichern gesperrt, Einstellung „Schlafen speichert“ vor dem Sperren
 
-local function respawn(screen, bed)
-    local at = bed and session.localController().RespawnLoc.Translation
-    net.toHost("Respawn", at and string.format("%.0f;%.0f;%.0f", at.X, at.Y, at.Z) or "")
+-- where: "bed", "death" (dort liegt die Beute) oder nichts
+local function respawn(screen, where)
+    local at = where == "bed" and session.localController().RespawnLoc.Translation
+    net.toHost("Respawn", at and string.format("%.0f;%.0f;%.0f", at.X, at.Y, at.Z) or where or "")
     if valid(screen) then screen:RemoveFromParent() end
 end
 
@@ -54,24 +55,42 @@ local function saving(allowed)
     end
 end
 
-local function hostRespawn(screen, bed)
+local function hostRespawn(screen, where)
     local pc = session.localController()
     local body = session.body()
+    local at = body and body:K2_GetActorLocation()
     if body then
         body:ClearUI()
         body:K2_DestroyActor()
     end
-    if bed then pc:Svr_RequestRespawn_SpawnPoint() else pc:Svr_RequestRespawn_Random() end
+    if where == "death" and at then
+        -- Das Spiel kennt nur einen Aufwachort: kurz tauschen und sofort zurück.
+        local home = pc.RespawnLoc.Translation
+        local x, y, z = home.X, home.Y, home.Z
+        home.X, home.Y, home.Z = at.X, at.Y, at.Z + 60
+        local ok, err = pcall(function() pc:Svr_RequestRespawn_SpawnPoint() end)
+        home = pc.RespawnLoc.Translation
+        home.X, home.Y, home.Z = x, y, z
+        if not ok then error(err) end
+    elseif where == "bed" then pc:Svr_RequestRespawn_SpawnPoint() else pc:Svr_RequestRespawn_Random() end
     if valid(screen) then screen:RemoveFromParent() end
 end
 
 local function respawnButtons(screen, fn)
     if session.localController().RespawnPointEnabled then
-        replace(screen.RespawnSpawnPointButton, "Respawn at bed", function() fn(screen, true) end)
+        replace(screen.RespawnSpawnPointButton, "Respawn at bed", function() fn(screen, "bed") end)
     else
         screen.RespawnSpawnPointButton:SetVisibility(COLLAPSED)
     end
     replace(screen.RespawnRandomButton, "Respawn", function() fn(screen) end)
+    if session.role == "host" and not session.body() then return end
+    local old = screen.RespawnRandomButton
+    local both, plain = ui.new("VerticalBox", screen), old:GetContent()
+    old:SetContent(both):SetPadding({Left = 0, Top = 0, Right = 0, Bottom = 0})
+    local first = both:AddChildToVerticalBox(ui.button("Respawn where you died", 32, function() fn(screen, "death") end))
+    first:SetPadding({Left = 0, Top = 0, Right = 0, Bottom = 20})
+    first:SetHorizontalAlignment(2)
+    both:AddChildToVerticalBox(plain):SetHorizontalAlignment(2)
 end
 
 local HOST = {RespawnScreen_C = function(screen) respawnButtons(screen, hostRespawn) end}

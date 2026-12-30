@@ -13,6 +13,7 @@ net.on("EquipFirearm", function(controller, slot)
     if valid(controller.Pawn) and slot:match("^Jig%.PlayerSlot%.%a+$") then controller.Pawn:EquipFirearm({TagName = FName(slot)}) end
 end)
 net.on("Respawn", function(controller, bed)
+    if bed == "death" then return session.respawn(controller, valid(controller.Pawn) and controller.Pawn:K2_GetActorLocation() or nil) end
     local x, y, z = bed:match("^(%-?[%d.]+);(%-?[%d.]+);(%-?[%d.]+)$")
     session.respawn(controller, x and {X = tonumber(x), Y = tonumber(y), Z = tonumber(z)} or nil)
 end)

@@ -47,3 +47,5 @@ Ein Einzelspieler-Spiel kennt nur „den Spieler“, und das ist immer der Host.
 - EasyMultiSave stürzt beim Speichern auf dem Gast ab. Speichern dort überall sperren.
 - Ein entferntes Objekt ist in Lua noch „gültig“ und meldet Ort 0/0: `bActorIsBeingDestroyed` prüfen.
 - Kartenanzeigen nie nach Augenmaß prüfen: Achsen können vertauscht sein, mit der Rechenfunktion des Spiels vergleichen.
+- Rechtsklick-Aktionen im Inventar (zerreißen, reparieren) ändern oft nur die eigene Kopie. Beim Gast bleiben dann Platzhalter liegen, die sich nicht bewegen lassen: beim Host nachholen und unbekannte Kennungen beim Gast entfernen.
+- Reihenfolge der Angaben einer Spielfunktion nie raten: mit `ForEachProperty` auf der Funktion auslesen.
